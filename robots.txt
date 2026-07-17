@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smartchoice4u.onrender.com/sitemap.xml

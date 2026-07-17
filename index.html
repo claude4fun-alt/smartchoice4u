@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartChoice4U — Smart choices. Better life.</title>
+<meta name="description" content="Hand-tested tools and picks from someone who actually uses them. No hype, no filler — just what works.">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="SmartChoice4U — Smart choices. Better life.">
+<meta property="og:description" content="Hand-tested tools and picks from someone who actually uses them.">
+<meta property="og:image" content="/banner.webp">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0B;          /* marble black */
+  --ink-2:#131316;        /* raised surface */
+  --ink-3:#1C1C21;        /* hairline / border */
+  --gold:#D4A548;         /* leaf gold — the banner's core */
+  --gold-lo:#8A6B2C;      /* engraved gold, for rules */
+  --gold-hi:#F2DCA0;      /* highlight, sparingly */
+  --bone:#EFEBE3;         /* body text */
+  --mute:#8A867E;         /* secondary text */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{
+  background:var(--ink);
+  color:var(--bone);
+  font-family:'Inter',system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+
+/* ---- engraved gold rule: the banner's divider motif ---- */
+.rule{
+  height:1px;border:0;
+  background:linear-gradient(90deg,transparent,var(--gold-lo) 18%,var(--gold) 50%,var(--gold-lo) 82%,transparent);
+  opacity:.55;
+}
+
+/* ================= HERO ================= */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ink-3)}
+.hero__img{width:100%;height:auto;object-fit:cover}
+/* Fade banner edges into page so it reads as the page, not a pasted image */
+.hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 55%,rgba(10,10,11,.65) 85%,var(--ink) 100%);
+}
+.hero__cta{
+  position:absolute;left:0;right:0;bottom:clamp(10px,3vw,34px);
+  z-index:2;text-align:center;
+}
+@media(max-width:760px){.hero__cta{position:static;padding:22px 0 4px}}
+
+/* ================= BUTTONS ================= */
+.btn{
+  display:inline-block;padding:.85em 2.1em;
+  font-family:'Cinzel',serif;font-weight:600;
+  font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn--gold{
+  color:#171208;
+  background:linear-gradient(160deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));
+  box-shadow:0 6px 26px rgba(212,165,72,.28);
+}
+.btn--gold:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(212,165,72,.42)}
+.btn--ghost{color:var(--gold);border:1px solid var(--gold-lo);background:transparent}
+.btn--ghost:hover{background:rgba(212,165,72,.09)}
+.btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+/* ================= INTRO ================= */
+.intro{padding:clamp(56px,8vw,96px) 0;text-align:center}
+.eyebrow{
+  font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--gold);opacity:.85;
+}
+.intro h1{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:300;font-size:clamp(2rem,5.2vw,3.4rem);
+  line-height:1.15;margin:.5em 0 .45em;letter-spacing:.005em;
+}
+.intro h1 em{font-style:italic;color:var(--gold-hi)}
+.intro p{max-width:60ch;margin-inline:auto;color:var(--mute);font-size:1.03rem}
+
+/* ================= PICKS ================= */
+.section{padding:clamp(52px,7vw,86px) 0}
+.section__head{text-align:center;margin-bottom:44px}
+.section__head h2{
+  font-family:'Cormorant Garamond',serif;font-weight:400;
+  font-size:clamp(1.6rem,3.4vw,2.3rem);margin:.35em 0 .2em;
+}
+.section__head p{color:var(--mute);font-size:.95rem}
+
+.picks{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.pick{
+  position:relative;
+  background:linear-gradient(180deg,var(--ink-2),var(--ink));
+  border:1px solid var(--ink-3);
+  border-radius:3px;padding:30px 26px 26px;
+  display:flex;flex-direction:column;
+  transition:border-color .25s ease, transform .25s ease;
+}
+.pick:hover{border-color:var(--gold-lo);transform:translateY(-3px)}
+/* thin gold top-edge, like the banner's framed border */
+.pick::before{
+  content:'';position:absolute;top:0;left:26px;right:26px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity .25s ease;
+}
+.pick:hover::before{opacity:.8}
+
+.pick__tag{
+  font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);opacity:.8;
+}
+.pick__name{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:1.65rem;margin:.25em 0 .1em;color:var(--bone);
+}
+.pick__why{color:var(--mute);font-size:.92rem;flex:1;margin:.6em 0 1.2em}
+.pick__meta{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-top:14px;border-top:1px solid var(--ink-3);margin-bottom:18px;
+  font-size:.78rem;color:var(--mute);
+}
+.pick__meta b{color:var(--gold-hi);font-weight:500;font-size:.9rem}
+
+/* ================= CHANNELS ================= */
+.channels{background:var(--ink-2);border-block:1px solid var(--ink-3)}
+.chan-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:8px}
+.chan{
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:24px 14px;text-decoration:none;
+  border:1px solid var(--ink-3);border-radius:3px;
+  background:var(--ink);
+  transition:border-color .2s ease,transform .2s ease;
+}
+.chan:hover{border-color:var(--gold-lo);transform:translateY(-2px)}
+.chan:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.chan svg{width:26px;height:26px;fill:var(--gold)}
+.chan span{
+  font-family:'Cinzel',serif;font-size:.66rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--bone);
+}
+.chan small{font-size:.68rem;color:var(--mute);letter-spacing:.04em}
+
+/* ================= FOOTER ================= */
+footer{padding:52px 0 40px;text-align:center}
+.mark{width:66px;margin:0 auto 18px;border-radius:50%;opacity:.9}
+.tag{
+  font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold);opacity:.75;
+}
+.fine{margin-top:22px;font-size:.76rem;color:var(--mute);line-height:1.8}
+.fine a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-lo)}
+
+/* Reveal on scroll */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO: the banner is the page ============ -->
+<header class="hero">
+  <img class="hero__img" src="/banner.webp" alt="SmartChoice4U — the good life" fetchpriority="high" width="1983" height="793">
+  <div class="hero__cta">
+    <a class="btn btn--gold" href="#picks">See this month's picks</a>
+  </div>
+</header>
+
+<!-- ============ INTRO ============ -->
+<section class="intro wrap">
+  <p class="eyebrow">Good choices · Better life</p>
+  <h1>Everything here is <em>tested</em> before it's recommended.</h1>
+  <p>I spend my days building and breaking things — networks, bots, automations. When something earns a permanent place in my setup, it shows up here. When it doesn't, it doesn't. That's the whole filter.</p>
+</section>
+
+<hr class="rule">
+
+<!-- ============ PICKS ============ -->
+<section class="section wrap" id="picks">
+  <div class="section__head rv">
+    <p class="eyebrow">The shortlist</p>
+    <h2>What's earning its keep right now</h2>
+    <p>Four tools. Each one is on my own bill.</p>
+  </div>
+
+  <div class="picks">
+
+    <article class="pick rv">
+      <p class="pick__tag">Search &amp; content</p>
+      <h3 class="pick__name">Semrush</h3>
+      <p class="pick__why">Tells you what people are already searching for before you write a word. I use it to pick topics that have an audience instead of guessing.</p>
+      <div class="pick__meta"><span>Free trial</span><b>No card to start</b></div>
+      <a class="btn btn--ghost" data-link="semrush" href="#" target="_blank" rel="sponsored noopener">Try it free</a>
+    </article>
+
+    <article class="pick rv">
+      <p class="pick__tag">Business &amp; CRM</p>
+      <h3 class="pick__name">HubSpot</h3>
+      <p class="pick__why">Where the contacts, the follow-ups and the email all live in one place. The free tier is genuinely usable, which is rare.</p>
+      <div class="pick__meta"><span>Free plan</span><b>Free forever tier</b></div>
+      <a class="btn btn--ghost" data-link="hubspot" href="#" target="_blank" rel="sponsored noopener">Start free</a>
+    </article>
+
+    <article class="pick rv">
+      <p class="pick__tag">Privacy</p>
+      <h3 class="pick__name">NordVPN</h3>
+      <p class="pick__why">On since I started managing boxes over public Wi-Fi. Fast enough that I forget it's running — which is the only real test.</p>
+      <div class="pick__meta"><span>Plans from</span><b>~$3.99/mo</b></div>
+      <a class="btn btn--ghost" data-link="nordvpn" href="#" target="_blank" rel="sponsored noopener">See plans</a>
+    </article>
+
+    <article class="pick rv">
+      <p class="pick__tag">Hosting</p>
+      <h3 class="pick__name">Liquid Web</h3>
+      <p class="pick__why">For the point where a side project stops being a side project and downtime starts costing money. Managed, so you're not the one paged at 3am.</p>
+      <div class="pick__meta"><span>Managed hosting</span><b>24/7 support</b></div>
+      <a class="btn btn--ghost" data-link="liquidweb" href="#" target="_blank" rel="sponsored noopener">Compare plans</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ CHANNELS ============ -->
+<section class="section channels">
+  <div class="wrap">
+    <div class="section__head rv">
+      <p class="eyebrow">Same name everywhere</p>
+      <h2>Follow wherever you already are</h2>
+      <p>Short builds and honest verdicts. Nothing recycled between them.</p>
+    </div>
+
+    <div class="chan-grid">
+      <a class="chan rv" href="https://www.youtube.com/@SmartChoice4U-z7z" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.5 12 3.5 12 3.5s-6.5 0-8.4.6a3 3 0 0 0-2.1 2.1C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 8.4.6 8.4.6s6.5 0 8.4-.6a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12zM9.9 15.4V8.6l5.8 3.4-5.8 3.4z"/></svg>
+        <span>YouTube</span><small>@SmartChoice4U</small>
+      </a>
+      <a class="chan rv" href="https://www.instagram.com/smart_choice_4_u/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1 0 18.6 12 6.6 6.6 0 0 0 12 5.4zm0 10.9A4.3 4.3 0 1 1 16.3 12 4.3 4.3 0 0 1 12 16.3zm6.9-11.1a1.5 1.5 0 1 1-1.5-1.5 1.5 1.5 0 0 1 1.5 1.5z"/></svg>
+        <span>Instagram</span><small>@smart_choice_4_u</small>
+      </a>
+      <a class="chan rv" href="https://www.tiktok.com/@smartchoice4u" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.8 4.8 0 0 1-1-2.8h-3.1v12.4a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1v-3.1a6 6 0 0 0-.8-.1 5.8 5.8 0 1 0 5.8 5.8V9.4a7.8 7.8 0 0 0 4.5 1.4V7.7a4.6 4.6 0 0 1-3.5-1.9z"/></svg>
+        <span>TikTok</span><small>@smartchoice4u</small>
+      </a>
+      <a class="chan rv" href="https://www.facebook.com/profile.php?id=61592155850863" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+        <span>Facebook</span><small>SmartChoice4U</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="wrap">
+  <img class="mark" src="/logo.webp" alt="" width="66" height="66" loading="lazy">
+  <p class="tag">Live better · Enjoy more</p>
+  <p class="fine">
+    Some links here are affiliate links — if you buy through one, I earn a commission at no extra cost to you.
+    It never changes what makes the list. <a href="/disclosure">Full disclosure</a>
+    <br>© <span id="yr">2026</span> SmartChoice4U
+  </p>
+</footer>
+
+<script>
+// Affiliate URLs come from the server so they're editable without a redeploy.
+fetch('/api/links')
+  .then(r => r.json())
+  .then(links => {
+    document.querySelectorAll('[data-link]').forEach(a => {
+      const url = links[a.dataset.link];
+      if (url) a.href = url;
+    });
+  })
+  .catch(() => { /* buttons keep their fallback; page stays usable */ });
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 80 + 'ms';
+  io.observe(el);
+});
+</script>
+</body>
+</html>

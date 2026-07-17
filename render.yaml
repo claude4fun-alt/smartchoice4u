@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: smartchoice4u
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      # Affiliate links — set real values in Render UI, not here.
+      - key: AFF_SEMRUSH
+        sync: false
+      - key: AFF_HUBSPOT
+        sync: false
+      - key: AFF_NORDVPN
+        sync: false
+      - key: AFF_LIQUIDWEB
+        sync: false
