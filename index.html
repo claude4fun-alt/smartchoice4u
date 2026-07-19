@@ -12,17 +12,18 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0A0A0B;          /* marble black */
-  --ink-2:#131316;        /* raised surface */
-  --ink-3:#1C1C21;        /* hairline / border */
-  --gold:#D4A548;         /* leaf gold — the banner's core */
-  --gold-lo:#8A6B2C;      /* engraved gold, for rules */
-  --gold-hi:#F2DCA0;      /* highlight, sparingly */
-  --bone:#EFEBE3;         /* body text */
-  --mute:#8A867E;         /* secondary text */
+  --ink:#00030F;          /* deep cyber navy */
+  --ink-2:#0A1428;        /* raised surface */
+  --ink-3:#16233F;        /* hairline / border */
+  --blue:#009DFF;         /* electric cyan-blue — core */
+  --blue-2:#0A6AFF;       /* azure */
+  --blue-hi:#5FC8FF;      /* highlight */
+  --violet:#7B5CFF;       /* secondary accent from banner */
+  --bone:#EAF2FF;         /* body text */
+  --mute:#8296B4;         /* secondary text */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -31,6 +32,8 @@ html{scroll-behavior:smooth}
 
 body{
   background:var(--ink);
+  background-image:radial-gradient(1200px 600px at 50% -10%, rgba(0,157,255,.10), transparent 60%);
+  background-attachment:fixed;
   color:var(--bone);
   font-family:'Inter',system-ui,sans-serif;
   font-weight:300;
@@ -41,10 +44,10 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{width:min(1100px,92vw);margin-inline:auto}
 
-/* ---- engraved gold rule: the banner's divider motif ---- */
+/* ---- glowing blue rule: the banner's divider motif ---- */
 .rule{
   height:1px;border:0;
-  background:linear-gradient(90deg,transparent,var(--gold-lo) 18%,var(--gold) 50%,var(--gold-lo) 82%,transparent);
+  background:linear-gradient(90deg,transparent,var(--violet) 18%,var(--blue) 50%,var(--violet) 82%,transparent);
   opacity:.55;
 }
 
@@ -54,7 +57,7 @@ img{display:block;max-width:100%}
 /* Fade banner edges into page so it reads as the page, not a pasted image */
 .hero::after{
   content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,transparent 55%,rgba(10,10,11,.65) 85%,var(--ink) 100%);
+  background:linear-gradient(to bottom,transparent 55%,rgba(0,3,15,.7) 85%,var(--ink) 100%);
 }
 .hero__cta{
   position:absolute;left:0;right:0;bottom:clamp(10px,3vw,34px);
@@ -65,40 +68,40 @@ img{display:block;max-width:100%}
 /* ================= BUTTONS ================= */
 .btn{
   display:inline-block;padding:.85em 2.1em;
-  font-family:'Cinzel',serif;font-weight:600;
+  font-family:'JetBrains Mono',monospace;font-weight:600;
   font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
   text-decoration:none;border-radius:2px;
   transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
-.btn--gold{
-  color:#171208;
-  background:linear-gradient(160deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));
-  box-shadow:0 6px 26px rgba(212,165,72,.28);
+.btn--blue{
+  color:#00030F;
+  background:linear-gradient(160deg,var(--blue-hi),var(--blue) 45%,var(--violet));
+  box-shadow:0 6px 26px rgba(0,157,255,.28);
 }
-.btn--gold:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(212,165,72,.42)}
-.btn--ghost{color:var(--gold);border:1px solid var(--gold-lo);background:transparent}
-.btn--ghost:hover{background:rgba(212,165,72,.09)}
-.btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.btn--blue:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(0,157,255,.42)}
+.btn--ghost{color:var(--blue);border:1px solid var(--violet);background:transparent}
+.btn--ghost:hover{background:rgba(0,157,255,.09)}
+.btn:focus-visible{outline:2px solid var(--blue-hi);outline-offset:3px}
 
 /* ================= INTRO ================= */
 .intro{padding:clamp(56px,8vw,96px) 0;text-align:center}
 .eyebrow{
-  font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.34em;
-  text-transform:uppercase;color:var(--gold);opacity:.85;
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--blue);opacity:.85;
 }
 .intro h1{
-  font-family:'Cormorant Garamond',Georgia,serif;
+  font-family:'Space Grotesk',sans-serif;
   font-weight:300;font-size:clamp(2rem,5.2vw,3.4rem);
   line-height:1.15;margin:.5em 0 .45em;letter-spacing:.005em;
 }
-.intro h1 em{font-style:italic;color:var(--gold-hi)}
+.intro h1 em{font-style:normal;font-weight:600;color:var(--blue);text-shadow:0 0 24px rgba(0,157,255,.4)}
 .intro p{max-width:60ch;margin-inline:auto;color:var(--mute);font-size:1.03rem}
 
 /* ================= PICKS ================= */
 .section{padding:clamp(52px,7vw,86px) 0}
 .section__head{text-align:center;margin-bottom:44px}
 .section__head h2{
-  font-family:'Cormorant Garamond',serif;font-weight:400;
+  font-family:'Space Grotesk',sans-serif;font-weight:400;
   font-size:clamp(1.6rem,3.4vw,2.3rem);margin:.35em 0 .2em;
 }
 .section__head p{color:var(--mute);font-size:.95rem}
@@ -112,21 +115,21 @@ img{display:block;max-width:100%}
   display:flex;flex-direction:column;
   transition:border-color .25s ease, transform .25s ease;
 }
-.pick:hover{border-color:var(--gold-lo);transform:translateY(-3px)}
-/* thin gold top-edge, like the banner's framed border */
+.pick:hover{border-color:var(--violet);transform:translateY(-3px)}
+/* thin blue top-edge, like the banner's framed border */
 .pick::before{
   content:'';position:absolute;top:0;left:26px;right:26px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
   opacity:0;transition:opacity .25s ease;
 }
 .pick:hover::before{opacity:.8}
 
 .pick__tag{
-  font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--gold);opacity:.8;
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--blue);opacity:.8;
 }
 .pick__name{
-  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;
   font-size:1.65rem;margin:.25em 0 .1em;color:var(--bone);
 }
 .pick__why{color:var(--mute);font-size:.92rem;flex:1;margin:.6em 0 1.2em}
@@ -135,7 +138,7 @@ img{display:block;max-width:100%}
   padding-top:14px;border-top:1px solid var(--ink-3);margin-bottom:18px;
   font-size:.78rem;color:var(--mute);
 }
-.pick__meta b{color:var(--gold-hi);font-weight:500;font-size:.9rem}
+.pick__meta b{color:var(--blue-hi);font-weight:500;font-size:.9rem}
 
 /* ================= CHANNELS ================= */
 .channels{background:var(--ink-2);border-block:1px solid var(--ink-3)}
@@ -147,11 +150,11 @@ img{display:block;max-width:100%}
   background:var(--ink);
   transition:border-color .2s ease,transform .2s ease;
 }
-.chan:hover{border-color:var(--gold-lo);transform:translateY(-2px)}
-.chan:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
-.chan svg{width:26px;height:26px;fill:var(--gold)}
+.chan:hover{border-color:var(--violet);transform:translateY(-2px)}
+.chan:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
+.chan svg{width:26px;height:26px;fill:var(--blue)}
 .chan span{
-  font-family:'Cinzel',serif;font-size:.66rem;
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;
   letter-spacing:.16em;text-transform:uppercase;color:var(--bone);
 }
 .chan small{font-size:.68rem;color:var(--mute);letter-spacing:.04em}
@@ -160,11 +163,11 @@ img{display:block;max-width:100%}
 footer{padding:52px 0 40px;text-align:center}
 .mark{width:66px;margin:0 auto 18px;border-radius:50%;opacity:.9}
 .tag{
-  font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--gold);opacity:.75;
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--blue);opacity:.75;
 }
 .fine{margin-top:22px;font-size:.76rem;color:var(--mute);line-height:1.8}
-.fine a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-lo)}
+.fine a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--violet)}
 
 /* Reveal on scroll */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
@@ -178,15 +181,15 @@ footer{padding:52px 0 40px;text-align:center}
 <header class="hero">
   <img class="hero__img" src="/banner.webp" alt="SmartChoice4U — the good life" fetchpriority="high" width="1983" height="793">
   <div class="hero__cta">
-    <a class="btn btn--gold" href="#picks">See this month's picks</a>
+    <a class="btn btn--blue" href="#picks">See this month's picks</a>
   </div>
 </header>
 
 <!-- ============ INTRO ============ -->
 <section class="intro wrap">
-  <p class="eyebrow">Good choices · Better life</p>
+  <p class="eyebrow">Tech made easy · Future made for you</p>
   <h1>Everything here is <em>tested</em> before it's recommended.</h1>
-  <p>I spend my days building and breaking things — networks, bots, automations. When something earns a permanent place in my setup, it shows up here. When it doesn't, it doesn't. That's the whole filter.</p>
+  <p>I spend my days building and breaking things — networks, bots, automations, AI tools. When something earns a permanent place in my setup, it shows up here. When it doesn't, it doesn't. No jargon, no hype — just what actually works.</p>
 </section>
 
 <hr class="rule">
@@ -196,7 +199,7 @@ footer{padding:52px 0 40px;text-align:center}
   <div class="section__head rv">
     <p class="eyebrow">The shortlist</p>
     <h2>What's earning its keep right now</h2>
-    <p>Four tools. Each one is on my own bill.</p>
+    <p>Five tools. Each one is on my own bill.</p>
   </div>
 
   <div class="picks">
@@ -226,7 +229,15 @@ footer{padding:52px 0 40px;text-align:center}
     </article>
 
     <article class="pick rv">
-      <p class="pick__tag">Hosting</p>
+      <p class="pick__tag">Hosting · start here</p>
+      <h3 class="pick__name">Hostinger</h3>
+      <p class="pick__why">Where I send anyone putting their first site online. Cheap, fast enough, and the dashboard doesn't need a manual. This is the "just get it live" option.</p>
+      <div class="pick__meta"><span>Plans from</span><b>~$2.99/mo</b></div>
+      <a class="btn btn--ghost" data-link="hostinger" href="#" target="_blank" rel="sponsored noopener">See plans</a>
+    </article>
+
+    <article class="pick rv">
+      <p class="pick__tag">Hosting · scale up</p>
       <h3 class="pick__name">Liquid Web</h3>
       <p class="pick__why">For the point where a side project stops being a side project and downtime starts costing money. Managed, so you're not the one paged at 3am.</p>
       <div class="pick__meta"><span>Managed hosting</span><b>24/7 support</b></div>
@@ -269,7 +280,7 @@ footer{padding:52px 0 40px;text-align:center}
 <!-- ============ FOOTER ============ -->
 <footer class="wrap">
   <img class="mark" src="/logo.webp" alt="" width="66" height="66" loading="lazy">
-  <p class="tag">Live better · Enjoy more</p>
+  <p class="tag">Make smarter choices · Build a smarter future</p>
   <p class="fine">
     Some links here are affiliate links — if you buy through one, I earn a commission at no extra cost to you.
     It never changes what makes the list. <a href="/disclosure">Full disclosure</a>

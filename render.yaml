@@ -15,5 +15,7 @@ services:
         sync: false
       - key: AFF_NORDVPN
         sync: false
+      - key: AFF_HOSTINGER
+        sync: false
       - key: AFF_LIQUIDWEB
         sync: false

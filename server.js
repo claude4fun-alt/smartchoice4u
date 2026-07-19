@@ -14,6 +14,7 @@ const LINKS = {
   semrush: process.env.AFF_SEMRUSH || 'https://www.semrush.com',
   hubspot: process.env.AFF_HUBSPOT || 'https://www.hubspot.com',
   nordvpn: process.env.AFF_NORDVPN || 'https://nordvpn.com',
+  hostinger: process.env.AFF_HOSTINGER || 'https://www.hostinger.com',
   liquidweb: process.env.AFF_LIQUIDWEB || 'https://www.liquidweb.com'
 };
 
